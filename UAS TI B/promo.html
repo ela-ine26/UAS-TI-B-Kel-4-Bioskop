@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promo Spesial — ABSOLUTE CINEMA</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; margin-bottom: 34px; }
+    .promo-card { background: var(--cream-soft); border: 2px solid var(--brown); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .promo-tag { display: inline-block; background: var(--blue); color: #fff; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; width: fit-content; }
+    .code-row { display: flex; justify-content: space-between; align-items: center; background: var(--brown); color: var(--cream); padding: 10px 14px; border-radius: 8px; margin-top: 16px; }
+    .sim-box { background: var(--brown); color: var(--cream); border-radius: 14px; padding: 24px; border: 2px solid var(--blue); max-width: 540px; }
+    .sim-controls { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+    .sim-controls input { padding: 9px 12px; border-radius: 8px; border: none; flex: 1; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">ABSOLUTE CINEMA <span class="tag-premiere">&lt;3</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="now-playing.html">Now Playing</a>
+        <a href="detail.html">Detail Film</a>
+        <a href="promo.html" class="active">Promo</a>
+        <a href="tiket.html" class="nav-cta">Pesan Tiket</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1>Promo & Penawaran Spesial</h1>
+          <p class="muted">Salin kode promo di bawah, terus pake pas mesen tiket.</p>
+        </div>
+      </div>
+
+      <div class="promo-grid">
+        <div class="promo-card">
+          <div>
+            <span class="promo-tag">DISKON 20% AKTIF</span>
+            <h3>Promo Buat Anak-Anak TI-B!!</h3>
+            <p class="muted" style="margin-top:8px;">Potongan langsung 20% buat semua film, pake di halaman pemesanan tiket, ya!</p>
+          </div>
+          <div class="code-row">
+            <strong>ABSOLUT</strong>
+            <button class="btn btn-primary btn-sm copy-btn" data-code="ABSOLUT">Salin Kode</button>
+          </div>
+        </div>
+
+        <div class="promo-card">
+          <div>
+            <span class="promo-tag">COLLECTIBLE CARD</span>
+            <h3>Edisi Terbatas Kimi no Na wa</h3>
+            <p class="muted" style="margin-top:8px;">Dapetin kartu eksklusif <em>Kimi no Na wa</em> buat pembelian minimal 2 tiket Studio 2.</p>
+          </div>
+          <div class="code-row">
+            <span>Ada di loket E-Ticket</span>
+            <a href="tiket.html?film=film2" class="btn btn-primary btn-sm">Pesan</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <h3>Simulasi Cek Potongan Promo</h3>
+        <p style="font-size:0.9rem; color:#cfc59a;">Masukkin jumlah tiket buat melihat total hemat dengan kode <strong>ABSOLUT</strong>:</p>
+        <div class="sim-controls">
+          <input type="number" id="ticketCount" min="1" max="10" value="2" />
+          <button id="calcSimBtn" class="btn btn-primary">Hitung Hemat</button>
+        </div>
+        <p id="simResult" style="font-weight:700; color:#7cc4ec;">2 Tiket: Rp400.000 → Hemat Rp80.000 (Bayar Rp320.000)</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p>© 2026 ABSOLUTE CINEMA — UAS Teknologi Informasi B</p></div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.dataset.code);
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => btn.textContent = 'Salin Kode', 2000);
+      });
+    });
+
+    document.getElementById('calcSimBtn').addEventListener('click', () => {
+      const qty = Math.max(1, parseInt(document.getElementById('ticketCount').value) || 1);
+      const normal = qty * 200000;
+      const hemat = normal * 0.2;
+      const akhir = normal - hemat;
+      document.getElementById('simResult').textContent =
+        `${qty} Tiket: Rp${normal.toLocaleString('id-ID')} → Hemat Rp${hemat.toLocaleString('id-ID')} (Bayar Rp${akhir.toLocaleString('id-ID')})`;
+    });
+  </script>
+</body>
+</html>
