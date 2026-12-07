@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Film — ABSOLUTE CINEMA</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .film-switcher { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .detail-box { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; background: var(--cream-soft); border: 2px solid var(--brown); border-radius: 16px; padding: 26px; }
+    .detail-poster { min-height: 290px; border-radius: 12px; padding: 22px; color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #290f0f, #3c87b1); }
+    .detail-info h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    .meta-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; font-size: 0.85rem; font-weight: 700; color: var(--blue-dark); }
+    .synopsis { margin-bottom: 18px; }
+    .cast-box { background: var(--cream); padding: 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 22px; font-size: 0.9rem; }
+    @media (max-width: 768px) { .detail-box { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">ABSOLUTE CINEMA <span class="tag-premiere">&lt;3</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="now-playing.html">Now Playing</a>
+        <a href="detail.html" class="active">Detail Film</a>
+        <a href="promo.html">Promo</a>
+        <a href="tiket.html" class="nav-cta">Pesan Tiket</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="film-switcher">
+        <a href="detail.html?film=film1" class="btn btn-outline btn-sm">1. Avengers: Doomsday</a>
+        <a href="detail.html?film=film2" class="btn btn-outline btn-sm">2. The Hunger Games: Sunrise on the Reaping</a>
+        <a href="detail.html?film=film3" class="btn btn-outline btn-sm">3. Your Name - Kimi no Na wa</a>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-poster" id="detailPoster">
+          <span class="age-badge" id="detailAge">13+</span>
+          <div>
+            <p style="font-size:0.8rem; opacity:0.85;" id="detailStudio">STUDIO 1 PREMIERE</p>
+            <h2 id="posterTitle">AVENGERS: DOOMSDAY</h2>
+          </div>
+        </div>
+
+        <div class="detail-info">
+          <h1 id="detailTitle">Avengers: Doomsday</h1>
+          <div class="meta-tags" id="detailMeta">Action • Sci-Fi • 155 Menit • Rp200.000 / kursi</div>
+          <p class="synopsis" id="detailSynopsis">
+            Para pahlawan terkuat bumi harus kembali bersatu melintasi garis waktu multiverse untuk menghentikan ancaman Doctor Doom sebelum seluruh realitas runtuh.
+          </p>
+          <div class="cast-box">
+            <p><strong>Sutradara:</strong> <span id="detailDirector">Loki</span></p>
+            <p><strong>Cast:</strong> <span id="detailCast">Gemi (Y/N), Elaine (Peggy), Jey (Yelena), Adit (Bruce)</span></p>
+          </div>
+          <div class="hero-actions">
+            <a href="tiket.html?film=film1" id="bookBtn" class="btn btn-primary">Aku mau nonton ini! →</a>
+            <a href="now-playing.html" class="btn btn-outline">Balik ke jadwal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p>© 2026 ABSOLUTE CINEMA — UAS Teknologi Informasi B</p></div>
+  </footer>
+
+  <script>
+    const MOVIE_DETAILS = {
+      film1: {
+        title: 'Avengers: Doomsday',
+        posterTitle: 'AVENGERS: DOOMSDAY',
+        age: '13+',
+        studio: 'STUDIO 1 PREMIERE',
+        meta: 'Action • Sci-Fi • 155 Menit • Rp200.000 / kursi',
+        synopsis: 'Kata siapa Victor von Doom tidak punya hati? Buktinya, dia membantu Avengers dan X-Men arisan bersama.',
+        director: 'Loki',
+        cast: 'Gemi (Y/N), Elaine (Peggy), Jey (Yelena), Adit (Bruce)',
+        bg: 'background-image: url("https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/2e317a1c-f1ce-4a5f-90db-d88cc01db2d0/dly9dsp-fc2b9d39-4c06-4310-8f66-a07ff7b878a7.png/v1/fill/w_1280,h_487,q_80,strp/avengers_doomsday_banner_4k_2026_by_mrandrew7w7_dly9dsp-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NDg3IiwicGF0aCI6Ii9mLzJlMzE3YTFjLWYxY2UtNGE1Zi05MGRiLWQ4OGNjMDFkYjJkMC9kbHk5ZHNwLWZjMmI5ZDM5LTRjMDYtNDMxMC04ZjY2LWEwN2ZmN2I4NzhhNy5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.lRyBeHyAIDmApkzkDKibvGfmdQ2BORd1YuEOyoXC2ps"); background-size: cover; background-position: center; height: 400px;'
+      },
+      film2: {
+        title: 'The Hunger Games: Sunrise on the Reaping',
+        posterTitle: 'THE HUNGER GAMES: SUNRISE ON THE REAPING',
+        age: '17+',
+        studio: 'STUDIO 2',
+        meta: 'Action • Fantasy • 158 Menit • Rp150.000 / kursi',
+        synopsis: 'Latarnya 24 tahun sebelum ada Katniss. Orang-orang baru di sini akan melakukan Hunger Games! Alias puasa Ramadhan. MasyaAllah berkah.',
+        director: 'Katniss Everdeen',
+        cast: 'Jey (Y/N), Gemi (Effie), Elaine (Maysilee), Adit (Haymitch)',
+        bg: 'background-image: url("https://img.cnmhstng.com/more/backdrop/lg/The_Hunger_Games_Sunrise_on_the_Reaping273.jpg"); background-size: cover; background-position: center; height: 400px;'
+      },
+      film3: {
+        title: 'Your Name - Kimi no Na wa',
+        posterTitle: 'YOUR NAME - KIMI NO NA WA',
+        age: '13+',
+        studio: 'PREMIERE SUITE',
+        meta: 'Animasi • Romansa • 106 Menit • Rp100.000 / kursi',
+        synopsis: 'Gemi dan Jey bertukar tubuh dan waktu. Mereka harus mencari cara untuk kembali melalui sebuah perjalanan anime yang yatta! oi oi baka',
+        director: 'Makoto Shinkai',
+        cast: 'Adit (Y/N), Gemi (Mitsuha), Jey (Taki), Elaine (Sayaka)',
+        bg: 'background-image: url("https://4kwallpapers.com/images/wallpapers/your-name-5k-3440x1440-14943.jpg"); background-size: cover; background-position: center; height: 400px;'
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('film') || 'film1';
+    const data = MOVIE_DETAILS[id] || MOVIE_DETAILS.film1;
+
+    document.getElementById('detailTitle').textContent = data.title;
+    document.getElementById('posterTitle').textContent = data.posterTitle;
+    document.getElementById('detailAge').textContent = data.age;
+    document.getElementById('detailStudio').textContent = data.studio;
+    document.getElementById('detailMeta').textContent = data.meta;
+    document.getElementById('detailSynopsis').textContent = data.synopsis;
+    document.getElementById('detailDirector').textContent = data.director;
+    document.getElementById('detailCast').textContent = data.cast;
+    document.getElementById('detailPoster').style.background = data.bg;
+    document.getElementById('bookBtn').href = `tiket.html?film=${id}`;
+  </script>
+</body>
+</html>
